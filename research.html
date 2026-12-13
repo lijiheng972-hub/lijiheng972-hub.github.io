@@ -5,39 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Research · Jiheng Li</title>
 <meta name="description" content="Research by Jiheng Li: WanderBench and WanderLand, video world models, GUI agents, and robot perception.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=4">
+<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="icon" href="assets/seal.svg">
 </head>
-<body>
-<div class="page">
-  <header class="topbar">
-    <a class="back" href="index.html">← Home</a>
-    <nav>
-      <a href="research.html" aria-current="page">Research</a>
-      <a href="photos.html">Photos</a>
-      <a href="about.html">About</a>
-      <a href="cv.pdf">CV</a>
-    </nav>
-  </header>
-
+<body id="top">
+<header class="mast">
+  <a class="signature" href="index.html" aria-label="Jiheng Li, home">J. Li</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="research.html" aria-current="page">Research</a>
+    <a href="photos.html">Photography</a>
+    <a href="about.html">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="folio research">
   <div class="page-head">
-    <div class="kicker">01 · Research</div>
     <h1>Research <em>log</em></h1>
-    <p>Selected research and ongoing projects. Open each entry for details; results for published work are reported in the linked paper.</p>
+    <p>I study how models interpret what they see, from a camera moving through a scene to an agent navigating a desktop.</p>
+    <nav class="contents" aria-label="Research topics">
+      <a href="#wanderbench">WanderBench</a><a href="#gui-agents">GUI agents</a><a href="#perception">Robotics</a><a href="#dynamix">DynamiX</a><a href="#code-summaries">Code summaries</a><a href="#faithfulness">AI security</a>
+    </nav>
   </div>
-
   <div class="entries">
 
-    <article class="entry" id="wanderbench" style="--c:var(--blue)">
+    <article class="entry" id="wanderbench">
       <div class="spine">
         <span class="when">11.2026</span>
         <span class="tag">World models</span>
         <span class="tag">Benchmark + method</span>
       </div>
       <div class="body">
-        <div class="submission-badge"><strong>CVPR 2027</strong><span>Submitted</span></div>
+        <div class="submission-badge">CVPR 2027 · Under review</div>
         <h2>WanderBench: Can World Models Explore Dynamic Worlds from Video?</h2>
         <div class="role">Co-first author · Core project contributor</div>
         <p class="q">Can a world model explore a recorded scene from new viewpoints while staying faithful to what actually happened?</p>
@@ -48,12 +47,12 @@
           <div class="num"><b>+8.3 points</b><span>largest gain in source-dynamics fidelity</span></div>
         </div>
         <div class="paper-links" aria-label="Paper resources">
-          <a href="https://arxiv.org/abs/2611.12557">Read paper ↗</a>
-          <a href="https://arxiv.org/pdf/2611.12557">PDF ↗</a>
+          <a href="https://arxiv.org/abs/2611.12557">Read on arXiv</a>
+          <a href="https://arxiv.org/pdf/2611.12557">PDF</a>
           <span>arXiv · November 2026</span>
         </div>
         <details>
-          <summary>Research details</summary>
+          <summary>Details</summary>
           <ul>
             <li>WanderBench pairs real and AI-generated source videos with keyboard-controlled camera routes, including random exploration and out-and-back revisits. It tests identity, event progression, and consistency alongside visual quality and camera control.</li>
             <li>Evaluation of eight models exposes two shared weaknesses: camera control and source dynamics deteriorate over longer rollouts, and revisited places change appearance.</li>
@@ -61,11 +60,11 @@
             <li>Across five models, WanderLand improves all six evaluation dimensions, with gains of up to 8.3 points in source-dynamics fidelity and 4.8 points in dynamic revisit consistency.</li>
           </ul>
         </details>
-        <div class="chips"><span>Video world models</span><span>Benchmark design</span><span>Training-free inference</span><span>Spatiotemporal consistency</span></div>
+        <div class="keywords"><span>Video world models</span><span>Benchmark design</span><span>Training-free inference</span><span>Spatiotemporal consistency</span></div>
       </div>
     </article>
 
-    <article class="entry" style="--c:var(--blue)">
+    <article class="entry" id="gui-agents">
       <div class="spine">
         <span class="when">07.2026 — now</span>
         <span class="tag">GUI agents</span>
@@ -91,11 +90,11 @@
             <li>Infrastructure: reproducible OSWorld pipeline on VMware Fusion with Qwen3-VL-8B behind an OpenAI-compatible API.</li>
           </ul>
         </details>
-        <div class="chips"><span>OSWorld</span><span>Qwen3-VL</span><span>Ablation design</span></div>
+        <div class="keywords"><span>OSWorld</span><span>Qwen3-VL</span><span>Ablation design</span></div>
       </div>
     </article>
 
-    <article class="entry" style="--c:var(--sage)">
+    <article class="entry" id="perception">
       <div class="spine">
         <span class="when">07 — 08.2026</span>
         <span class="tag">NC State · GEARS</span>
@@ -117,11 +116,11 @@
             <li>From the failure cases came a follow-up question: when a target walks from a well-lit region into a bad one, can the detection history from the good region, plus LiDAR cues, keep the track alive?</li>
           </ul>
         </details>
-        <div class="chips"><span>YOLOv8n</span><span>ROS2</span><span>Jetson</span><span>Docker</span><span>LiDAR</span></div>
+        <div class="keywords"><span>YOLOv8n</span><span>ROS2</span><span>Jetson</span><span>Docker</span><span>LiDAR</span></div>
       </div>
     </article>
 
-    <article class="entry" style="--c:var(--rose)">
+    <article class="entry" id="dynamix">
       <div class="spine">
         <span class="when">03 — 07.2026</span>
         <span class="tag">World models</span>
@@ -146,11 +145,11 @@
             <li>Evaluation: closed-loop reversibility, occlusion-and-reveal consistency, compositional action generalization, zero-shot transfer to unseen games. Geometry is scored with RAFT optical flow, so the model is not judged by the same IDM that labeled its data.</li>
           </ul>
         </details>
-        <div class="chips"><span>Qwen3-VL</span><span>InternVL</span><span>FFmpeg</span><span>CogVideoX</span><span>3D VAE</span><span>RAFT</span><span>PyTorch</span></div>
+        <div class="keywords"><span>Qwen3-VL</span><span>InternVL</span><span>FFmpeg</span><span>CogVideoX</span><span>3D VAE</span><span>RAFT</span><span>PyTorch</span></div>
       </div>
     </article>
 
-    <article class="entry" style="--c:var(--mauve)">
+    <article class="entry" id="code-summaries">
       <div class="spine">
         <span class="when">01 — 07.2026</span>
         <span class="tag">HUST</span>
@@ -176,20 +175,21 @@
       </div>
     </article>
 
-    <article class="entry" style="--c:var(--greige)">
+    <article class="entry" id="faithfulness">
       <div class="spine">
         <span class="when">10.2026 — now</span>
         <span class="tag">AI security</span>
-        <span class="tag">Just started</span>
+
       </div>
       <div class="body">
         <h2>Faithfulness of reasoning traces in LLM vulnerability detection</h2>
         <div class="role">Lab project · AI for security</div>
-        <p class="sum">When an LLM flags a vulnerability and explains why, does the explanation reflect what actually drove the answer? I joined this project in October and am currently getting up to speed on the codebase.</p>
+        <p class="sum">When an LLM flags a vulnerability and explains why, does the explanation reflect what actually drove the answer?</p>
       </div>
     </article>
 
   </div>
-</div>
+</main>
+<footer><span>© 2026 Jiheng Li</span><a href="https://github.com/lijiheng972-hub">GitHub</a><a href="cv.pdf">CV</a><a href="#top">Back to top</a></footer>
 </body>
 </html>

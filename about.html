@@ -4,78 +4,24 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>About · Jiheng Li</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&text=李继亨&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=2">
-<style>
-  .about { display: grid; grid-template-columns: 280px minmax(0, 1fr); gap: 56px; align-items: start; }
-  .side { position: sticky; top: 84px; }
-  .side h1 { font-weight: 800; font-size: 3rem; line-height: 1; letter-spacing: -1.5px; }
-  .side .cn { font-family: 'Noto Sans SC', sans-serif; color: var(--muted); letter-spacing: 4px; margin: 10px 0 22px; }
-
-  .polaroid { width: 250px; margin: 0; }
-  .polaroid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 24px; }
-  .polaroid .cap { font-family: var(--mono); font-size: .72rem; color: var(--muted); padding: 10px 6px 0; }
-
-  dl.facts { margin-top: 28px; display: grid; gap: 6px; }
-  dl.facts div { display: grid; grid-template-columns: 70px 1fr; gap: 10px; font-size: .86rem; padding: 9px 14px; background: var(--card); border-radius: 14px; }
-  dl.facts dt { font-family: var(--mono); font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; padding-top: 2px; }
-  dl.facts dd { color: var(--ink-2); line-height: 1.5; font-weight: 500; }
-  dl.facts a { text-decoration: none; border-bottom: 1px solid var(--line); }
-  dl.facts a:hover { border-color: var(--ink); }
-
-  .prose h2 { font-weight: 800; font-size: 1.8rem; letter-spacing: -.8px; margin: 48px 0 16px; }
-  .prose h2:first-child { margin-top: 0; }
-  .prose p { line-height: 1.8; color: var(--ink-2); margin-bottom: 14px; max-width: 62ch; font-weight: 500; }
-
-  .grades { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; }
-  .grade { background: var(--card); border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .grade span { font-size: .86rem; color: var(--ink-2); font-weight: 500; }
-  .grade b { font-family: var(--mono); font-weight: 500; color: var(--sage); }
-
-  .misc { display: grid; gap: 12px; }
-  .misc > div { background: var(--card); border-radius: 22px; padding: 18px 22px; position: relative; }
-  .misc > div::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 22px; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
-  .misc > div.pic { display: grid; grid-template-columns: minmax(0, 1fr) 170px; gap: 24px; align-items: center; }
-  .snap { margin: 0; }
-  .snap img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 18px; }
-  .snap figcaption { font-family: var(--mono); font-size: .68rem; color: var(--muted); padding: 8px 4px 0; text-align: center; }
-  .misc b { font-weight: 700; font-size: .98rem; }
-  .misc span { display: block; font-size: .76rem; font-family: var(--mono); color: var(--muted); margin: 2px 0 6px; }
-  .misc p { margin: 0; font-size: .92rem; }
-  .misc a { text-decoration-color: var(--line); }
-
-  @media (max-width: 800px) {
-    .about { grid-template-columns: 1fr; gap: 40px; }
-    .side { position: static; }
-  }
-  @media (max-width: 520px) {
-    .misc > div.pic { grid-template-columns: 1fr; }
-    .misc > div.pic .snap { width: 190px; }
-  }
-</style>
+<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="icon" href="assets/seal.svg">
 </head>
-<body>
-<div class="page">
-  <header class="topbar">
-    <a class="back" href="index.html">← Home</a>
-    <nav>
-      <a href="research.html">Research</a>
-      <a href="photos.html">Photos</a>
-      <a href="about.html" aria-current="page">About</a>
-      <a href="cv.pdf">CV</a>
-    </nav>
-  </header>
-
+<body id="top">
+<header class="mast">
+  <a class="signature" href="index.html" aria-label="Jiheng Li, home">J. Li</a>
+  <nav aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="research.html">Research</a>
+    <a href="photos.html">Photography</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a href="index.html#contact">Contact</a>
+  </nav>
+</header>
+<main class="folio">
   <div class="about">
     <aside class="side">
-      <div class="kicker">03 · About</div>
-      <h1 style="margin-top:10px">Jiheng Li</h1>
-      <div class="cn">李继亨</div>
-
-      <figure class="polaroid">
+      <figure>
         <img src="assets/me.jpg" alt="Jiheng Li sitting on a stool on a tree-lined street at night" width="900" height="1125">
         <figcaption class="cap">photo by ONETWO</figcaption>
       </figure>
@@ -91,12 +37,12 @@
     </aside>
 
     <div class="prose">
-      <h2>Hi, I'm Jiheng.</h2>
+      <h1>Jiheng <em>Li</em> <span lang="zh">李继亨</span></h1>
       <p>I'm a third-year student in Intelligence Science &amp; Technology at HUST. My research so far has one thing in common: the interesting part was rarely the model. It was the data that went into it, or the experiment that was supposed to show it worked.</p>
       <p>On the world-model side, that meant building the pipeline that turns thousands of hours of YouTube gameplay into training clips. On the GUI-agent side, it meant finding that most of a reported gain came from the prompt around the skill, not the skill. At NC State it meant asking what a detector should do when the robot drives into a region where it can't see well.</p>
       <p>I'm looking for research internships and RA positions in world models, multimodal agents, or robot perception, where I can keep working on questions like these.</p>
 
-      <h2>Courses I did well in</h2>
+      <h2>Selected courses</h2>
       <div class="grades">
         <div class="grade"><span>Machine Learning</span><b>97</b></div>
         <div class="grade"><span>Discrete Mathematics</span><b>95</b></div>
@@ -106,21 +52,22 @@
         <div class="grade"><span>Algorithms</span><b>90</b></div>
       </div>
 
-      <h2>Outside the lab</h2>
+      <h2>Outside the <em>lab</em></h2>
       <div class="misc">
-        <div class="pic" style="--c:var(--rose)">
+        <div class="pic">
           <div><b>Debate team captain</b><span>School of CS · 2024 — now</span><p>I run practice and coach teammates on argument structure. Two of them won Best Debater at inter-school tournaments during my term.</p></div>
           <figure class="snap"><img src="assets/life-debate.jpg" alt="Jiheng at a debate, seated behind a third-speaker placard" width="720" height="900" loading="lazy"><figcaption>third speaker</figcaption></figure>
         </div>
-        <div style="--c:var(--sage)"><b>Student union, HR &amp; liaison</b><span>School of CS · 2024 — now</span><p>Run recruitment and day-to-day operations for my group; chaired several school-wide union assemblies.</p></div>
-        <div class="pic" style="--c:var(--mauve)">
+        <div><b>Student union, HR &amp; liaison</b><span>School of CS · 2024 — now</span><p>Run recruitment and day-to-day operations for my group; chaired several school-wide union assemblies.</p></div>
+        <div class="pic">
           <div><b>Portrait photography</b><span>behind the camera</span><p>When I'm not running experiments I'm usually out shooting portraits: mountains, old rooms, stairwells, streets. A few I still like are on the <a href="photos.html">Photos</a> page.</p></div>
           <figure class="snap"><img src="assets/life-shooting.jpg" alt="Jiheng shooting with a camera, leaning on a lamp post by the water" width="1320" height="735" loading="lazy" style="object-position: 52% center"><figcaption>on the other side</figcaption></figure>
         </div>
-        <div style="--c:var(--sand)"><b>Honors &amp; languages</b><span>&nbsp;</span><p>Outstanding Student Cadre, Freshman Scholarship. CET-6 616. Python, C/C++.</p></div>
+        <div><b>Honors &amp; languages</b><p>Outstanding Student Cadre, Freshman Scholarship. CET-6 616. Python, C/C++.</p></div>
       </div>
     </div>
   </div>
-</div>
+</main>
+<footer><span>© 2026 Jiheng Li</span><a href="https://github.com/lijiheng972-hub">GitHub</a><a href="cv.pdf">CV</a><a href="#top">Back to top</a></footer>
 </body>
 </html>

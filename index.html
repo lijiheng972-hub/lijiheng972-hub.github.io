@@ -1,363 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jiheng Li</title>
-<meta name="description" content="Jiheng Li (李继亨) — undergraduate at HUST working on multimodal models, video world models, WanderBench, GUI agents and robot perception.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&text=李继亨&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #e8e5df;
-    --surface: #f3f1ec;
-    --ink: #3d3a37;
-    --ink-2: #5b5751;
-    --muted: #8d8881;
-    --line: rgba(61, 58, 55, .12);
-    --grid: rgba(61, 58, 55, .05);
-    --sage: #8a9a86;
-    --rose: #b9958d;
-    --blue: #8b9bab;
-    --sand: #c4b498;
-    --mauve: #9f8f9a;
-    --sans: 'Manrope', -apple-system, 'PingFang SC', sans-serif;
-    --mono: 'DM Mono', ui-monospace, monospace;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-  a { color: inherit; }
-  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px; }
-
-  /* ---------- nav ---------- */
-  .nav { position: sticky; top: 0; z-index: 10; padding: 12px 0; }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .nav .brand, .nav nav, .nav .mail {
-    background: rgba(243, 241, 236, .78); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border: 1px solid var(--line); border-radius: 999px;
-  }
-  .nav .brand { font-family: var(--mono); font-size: .85rem; text-decoration: none; padding: 8px 16px; }
-  .nav nav { display: flex; gap: 4px; padding: 4px; }
-  .nav nav a { font-size: .84rem; font-weight: 600; color: var(--ink-2); text-decoration: none; padding: 6px 14px; border-radius: 999px; transition: background .2s; }
-  .nav nav a:hover { background: var(--bg); color: var(--ink); }
-  .nav .mail { font-family: var(--mono); font-size: .76rem; padding: 8px 16px; text-decoration: none; }
-  .nav .mail:hover { background: var(--ink); color: var(--surface); }
-
-  /* ---------- hero ---------- */
-  .hero { position: relative; min-height: calc(100vh - 66px); display: flex; align-items: center; padding: 40px 0 72px; overflow: hidden; }
-  .hero::before {
-    content: ''; position: absolute; inset: 16px 32px; border-radius: 32px;
-    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-    background-size: 56px 56px; background-position: center;
-    border: 1px solid var(--line);
-    pointer-events: none;
-  }
-  .hero .wrap { position: relative; width: 100%; text-align: center; }
-  .hello { font-family: var(--mono); font-size: .92rem; color: var(--rose); letter-spacing: .4px; margin-bottom: 6px; }
-  #dots { display: block; width: 100%; margin: 0 auto; touch-action: pan-y; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-  .lede { max-width: 640px; margin: 16px auto 0; font-size: 1.1rem; line-height: 1.7; color: var(--ink-2); font-weight: 500; }
-  .lede .cn { font-family: 'Noto Sans SC', sans-serif; font-size: 1rem; letter-spacing: 2px; }
-  .research-update { display: block; max-width: 640px; margin: 20px auto 0; padding: 12px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--surface); color: var(--ink-2); font-size: .86rem; line-height: 1.6; text-decoration: none; }
-  .research-update span { font-family: var(--mono); font-size: .7rem; color: var(--ink-2); margin-right: 8px; }
-  .research-update .submission-status { display: inline-block; margin: 0 0 8px; padding: 5px 12px; border-radius: 8px; background: #354c60; color: #fff; font-size: .78rem; font-weight: 600; }
-  .research-update:hover { border-color: var(--blue); }
-  .research-update:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
-  .cursor { display: inline-block; width: 2px; height: 1.1em; border-radius: 2px; background: var(--ink); vertical-align: -3px; margin-left: 3px; animation: blink 1.05s steps(2, start) infinite; }
-  @keyframes blink { to { visibility: hidden; } }
-
-  .chip {
-    position: absolute; font-family: var(--mono); font-size: .7rem; letter-spacing: .4px; color: var(--ink-2);
-    border: 1px solid var(--line); background: var(--surface); padding: 5px 12px; border-radius: 999px; white-space: nowrap;
-  }
-  .chip i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); margin-right: 7px; vertical-align: 0; box-shadow: 0 0 0 3px rgba(138,154,134,.22); }
-  .chip.a { top: -6px; left: 4%; }
-  .chip.b { top: 6px; right: 6%; }
-  .chip.c { bottom: 120px; left: 0; }
-  .chip.d { bottom: 140px; right: 2%; }
-  .chip.plain { border-color: transparent; background: none; color: var(--muted); }
-
-  .scroll-cue {
-    display: inline-flex; flex-direction: column; align-items: center; gap: 6px; margin-top: 40px;
-    font-family: var(--mono); font-size: .74rem; color: var(--muted); text-decoration: none;
-  }
-  .scroll-cue span { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; color: var(--ink-2); transition: background .2s; }
-  .scroll-cue:hover span { background: var(--ink); color: var(--surface); }
-
-  /* ---------- index ---------- */
-  .index { padding: 32px 0 96px; }
-  .index .kicker { font-family: var(--mono); font-size: .74rem; letter-spacing: 1.4px; color: var(--muted); margin: 0 0 16px 8px; }
-  .rows { display: grid; gap: 12px; }
-  .row {
-    display: grid; grid-template-columns: 72px minmax(0, 1fr) 48px; align-items: center;
-    padding: 30px 28px; border-radius: 28px; text-decoration: none;
-    background: rgba(243, 241, 236, .55); border: 1px solid var(--line);
-    transition: background .3s, transform .3s, border-color .3s;
-  }
-  .row .no {
-    width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
-    font-family: var(--mono); font-size: .78rem; color: var(--ink-2); background: var(--bg); transition: background .3s, color .3s;
-  }
-  .row h2 { font-size: clamp(2rem, 4.2vw, 3.2rem); font-weight: 800; letter-spacing: -1.4px; line-height: 1.05; }
-  .row p { margin-top: 6px; font-size: .95rem; color: var(--muted); font-weight: 500; }
-  .row .arrow {
-    justify-self: end; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center;
-    font-size: 1.2rem; color: var(--surface); background: var(--c); opacity: 0; transform: scale(.7); transition: opacity .3s, transform .3s;
-  }
-  .row:hover, .row:focus-visible { background: var(--surface); border-color: transparent; transform: translateY(-2px); outline: none; }
-  .row:hover .no, .row:focus-visible .no { background: var(--c); color: var(--surface); }
-  .row:hover .arrow, .row:focus-visible .arrow { opacity: 1; transform: none; }
-
-  /* ---------- connect ---------- */
-  .connect { padding: 0 0 56px; }
-  .panel {
-    border-radius: 36px; padding: 64px 56px; background: var(--surface); border: 1px solid var(--line);
-    display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 220px; gap: 48px; align-items: start;
-  }
-  .connect h2 { font-size: clamp(3rem, 6.6vw, 5.2rem); font-weight: 800; letter-spacing: -3px; line-height: .95; }
-  .connect h2 b { color: var(--rose); }
-  .connect .say { margin-top: 20px; color: var(--ink-2); line-height: 1.7; max-width: 40ch; font-weight: 500; }
-  .channels .kicker { font-family: var(--mono); font-size: .7rem; letter-spacing: 1.2px; color: var(--muted); margin-bottom: 12px; }
-  .channels .kicker i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--rose); margin-right: 8px; vertical-align: 0; }
-  .channels a {
-    display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: center;
-    padding: 13px 16px; margin-bottom: 8px; border-radius: 16px; background: var(--bg);
-    text-decoration: none; font-size: .92rem; transition: background .2s, color .2s;
-  }
-  .channels a span { font-family: var(--mono); font-size: .7rem; color: var(--muted); }
-  .channels a:hover { background: var(--ink); color: var(--surface); }
-  .channels b { font-weight: 600; word-break: break-all; }
-  .me { margin: 0; }
-  .me img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; border-radius: 22px; }
-  .me figcaption { font-family: var(--mono); font-size: .7rem; color: var(--muted); padding: 10px 4px 0; letter-spacing: .4px; }
-
-  footer { padding: 0 0 40px; font-family: var(--mono); font-size: .72rem; color: var(--muted); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding: 0 48px; }
-
-  @media (max-width: 900px) {
-    .wrap { padding: 0 16px; }
-    .nav nav { display: none; }
-    .hero { min-height: 0; padding: 36px 0 56px; }
-    .hero::before { inset: 8px 8px; border-radius: 24px; }
-    .chip { display: none; }
-    .lede { font-size: 1rem; padding: 0 6px; }
-    .row { grid-template-columns: 52px minmax(0, 1fr) 36px; padding: 22px 16px; border-radius: 22px; }
-    .row .arrow { width: 34px; height: 34px; }
-    .panel { grid-template-columns: 1fr; gap: 32px; padding: 40px 22px; border-radius: 28px; }
-    .me { max-width: 240px; }
-    footer .wrap { padding: 0 20px; }
-  }
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jiheng Li · 李继亨</title>
+<meta name="description" content="Jiheng Li, undergraduate at HUST in Wuhan. Research on video world models, multimodal agents and robot perception, and photographs made outside the lab.">
+<link rel="preload" as="image" href="assets/lake.webp">
+<link rel="preload" as="font" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=6">
+<link rel="icon" href="assets/seal.svg">
+<script defer src="assets/ink.js"></script>
 </head>
-<body>
-
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="index.html">jiheng.li</a>
-    <nav>
-      <a href="research.html">Research</a>
-      <a href="photos.html">Photos</a>
-      <a href="about.html">About</a>
-      <a href="cv.pdf">CV</a>
-    </nav>
-    <a class="mail" href="mailto:ljh20050406@163.com">email me</a>
-  </div>
+<body class="home" id="top">
+<header class="mast">
+  <a class="signature" href="index.html" aria-label="Jiheng Li, home">J. Li</a>
+  <nav aria-label="Main">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="research.html">Research</a>
+    <a href="photos.html">Photography</a>
+    <a href="about.html">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
-
 <main>
-  <section class="hero">
-        <div class="wrap">
-      <span class="chip a"><i></i>OPEN TO RA &amp; INTERNSHIPS</span>
-      <span class="chip b">[HUST · CLASS OF 2028]</span>
-      <span class="chip plain c">&gt; multimodal_agents</span>
-      <span class="chip plain d">world_models_</span>
-
-      <div class="hello">hi there, welcome to</div>
-      <h1 class="sr">Jiheng's world</h1>
-      <canvas id="dots" aria-hidden="true"></canvas>
-
-      <p class="lede">I'm Jiheng Li <span class="cn">李继亨</span>, a third-year undergrad in Intelligence Science &amp; Technology at HUST. I'm interested in multimodal models that have to act on what they see, and lately in when a GUI agent really needs to see the screen.<span class="cursor"></span></p>
-
-      <a class="research-update" href="research.html#wanderbench"><span class="submission-status">CVPR 2027 · Submitted</span><br><strong>WanderBench</strong> — exploring dynamic worlds from video.<br>Co-first author · Paper &amp; details ↗</a>
-
-      <a class="scroll-cue" href="#index"><span>&gt; scroll_down()</span>↓</a>
-    </div>
-  </section>
-
-  <section class="index" id="index">
-    <div class="wrap">
-      <div class="kicker">INDEX</div>
-      <div class="rows">
-        <a class="row" href="research.html" style="--c:var(--blue)"><span class="no">01</span><div><h2>Research</h2><p>WanderBench, video world models, GUI agents, robot perception</p></div><span class="arrow">→</span></a>
-        <a class="row" href="photos.html" style="--c:var(--sage)"><span class="no">02</span><div><h2>Photos</h2><p>Portraits I shot, off the clock</p></div><span class="arrow">→</span></a>
-        <a class="row" href="about.html" style="--c:var(--rose)"><span class="no">03</span><div><h2>About</h2><p>Who I am, courses, debate</p></div><span class="arrow">→</span></a>
-        <a class="row" href="cv.pdf" style="--c:var(--mauve)"><span class="no">04</span><div><h2>CV</h2><p>2 pages, PDF</p></div><span class="arrow">→</span></a>
+  <section class="cover" aria-labelledby="name">
+    <div class="landscape"></div>
+    <div class="intro">
+      <h1 id="name"><span class="name"><span>Jiheng Li</span></span><span class="chop" lang="zh">李继亨</span></h1>
+      <p>I’m a third-year undergraduate at <a href="about.html">HUST</a> in Wuhan, China. I study how machines see and act, from video world models to GUI agents and mobile robots.</p>
+      <div class="social">
+        <a href="mailto:ljh20050406@163.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+        <a href="https://github.com/lijiheng972-hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.94.1-.74.4-1.24.72-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18a10.93 10.93 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.68 5.37-5.23 5.65.41.36.78 1.05.78 2.12v3.16c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg>GitHub</a>
+        <a href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>CV</a>
       </div>
     </div>
+    <a class="turn" href="#index" aria-label="Scroll to selected research"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="m3 4 13 10L29 4"/></svg></a>
   </section>
-
-  <section class="connect">
-    <div class="wrap"><div class="panel">
-      <div>
-        <h2>SAY HELLO<b>.</b></h2>
-        <p class="say">I'm looking for research internships and RA positions in multimodal agents, world models or robot perception. Email is the fastest way to reach me.</p>
+  <div class="folio" id="index">
+    <section class="chapter">
+      <div class="chapter-head"><h2>Selected <em>research</em></h2><a href="research.html">All research</a></div>
+      <a class="feature" href="research.html#wanderbench">
+        <div class="margin"><strong>CVPR 2027 · Under review</strong>Co-first author</div>
+        <div><h3>WanderBench</h3><p>Can a world model explore a scene from a new viewpoint while staying faithful to what happened in the original video?</p></div>
+      </a>
+      <a class="feature" href="research.html#gui-agents">
+        <div class="margin">Independent research<br>July 2026 – present</div>
+        <div><h3>Multimodal skills for GUI agents</h3><p>When a desktop agent gets better at a task, how much of the improvement comes from the skill itself, and how much from the prompt around it?</p></div>
+      </a>
+    </section>
+    <section class="chapter">
+      <div class="chapter-head"><h2>Behind the <em>camera</em></h2><a href="photos.html">All photographs</a></div>
+      <div class="plates">
+        <a href="photos.html#p07"><img loading="lazy" src="assets/photos/p07.jpg" width="1440" height="810" alt="Portrait in red against the blue mountains"></a>
+        <a href="photos.html#p14"><img loading="lazy" src="assets/photos/p14.jpg" width="1067" height="1600" alt="A portrait in soft window light"></a>
       </div>
-      <div class="channels">
-        <div class="kicker"><i></i>CHANNELS</div>
-        <a href="mailto:ljh20050406@163.com"><span>EMAIL</span><b>ljh20050406@163.com</b></a>
-        <a href="https://github.com/lijiheng972-hub"><span>GITHUB</span><b>lijiheng972-hub</b></a>
-        <a href="cv.pdf"><span>CV</span><b>Download PDF</b></a>
-      </div>
-      <figure class="me">
-        <img src="assets/me-home.jpg" alt="Jiheng Li in a denim shirt in front of a brick wall" width="640" height="800" loading="lazy">
-        <figcaption>hi, that's me</figcaption>
-      </figure>
-    </div></div>
-  </section>
+    </section>
+    <section class="chapter contact" id="contact">
+      <img loading="lazy" src="assets/me-home.jpg" width="640" height="800" alt="Jiheng Li in front of a brick wall">
+      <div><h2>Get in <em>touch</em></h2><p>I’m looking for research internships and research assistant positions in world models, multimodal agents, and robot perception.</p>
+      <a href="mailto:ljh20050406@163.com">ljh20050406@163.com</a></div>
+    </section>
+  </div>
 </main>
-
-<footer>
-  <div class="wrap"><span>© 2026 Jiheng Li</span><span>Wuhan, China</span></div>
-</footer>
-
-<script>
-(() => {
-  // The name is drawn once into an offscreen canvas; every opaque pixel on a
-  // coarse grid becomes a dot whose colour is sampled from one of my photos.
-  // Dots near the cursor are pushed away and fade, then spring back home.
-  const cvs = document.getElementById('dots');
-  const ctx = cvs.getContext('2d');
-  const PHOTO = 'assets/me.jpg';
-  const PAD = 40;                       // room above/below the letters for scattered dots
-  const R = 90, FORCE = 5, SPRING = .014, DAMP = .86;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let W = 0, H = 0, size = 3, P = [], running = false, visible = true;
-  const mouse = { x: -1e4, y: -1e4, on: false };
-  const img = new Image();
-
-  function build(intro) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = Math.floor(cvs.clientWidth);
-    const lines = W < 700 ? ["JIHENG'S", 'WORLD.'] : ["JIHENG'S WORLD."];
-
-    const off = document.createElement('canvas');
-    const o = off.getContext('2d');
-    o.font = '800 200px Manrope';
-    const widest = Math.max(...lines.map(l => o.measureText(l).width));
-    const fs = Math.min(230, Math.floor(200 * W * .97 / widest));
-    const lh = fs * .9;
-    const textH = Math.ceil(lh * (lines.length - 1) + fs * .78);
-    H = textH + PAD * 2;
-
-    cvs.width = W * dpr; cvs.height = H * dpr; cvs.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    off.width = W; off.height = H;
-    o.font = `800 ${fs}px Manrope`;
-    o.textAlign = 'center'; o.textBaseline = 'alphabetic'; o.fillStyle = '#000';
-    lines.forEach((l, i) => o.fillText(l, W / 2, PAD + fs * .74 + i * lh));
-    const mask = o.getImageData(0, 0, W, H).data;
-
-    // colour source: the photo, cover-fitted to the canvas
-    const c2 = document.createElement('canvas'); c2.width = W; c2.height = H;
-    const g = c2.getContext('2d');
-    const s = Math.max(W / img.width, H / img.height);
-    g.drawImage(img, (W - img.width * s) / 2, (H - img.height * s) / 2, img.width * s, img.height * s);
-    const col = g.getImageData(0, 0, W, H).data;
-
-    const gap = W < 700 ? 3 : 4;
-    size = gap * .84;
-    P = [];
-    for (let y = 0; y < H; y += gap) {
-      for (let x = 0; x < W; x += gap) {
-        const k = (y * W + x) * 4;
-        if (mask[k + 3] < 128) continue;
-        let r = col[k], gg = col[k + 1], b = col[k + 2];
-        const L = (.2126 * r + .7152 * gg + .0722 * b) / 255;
-        if (L > .6) { const f = .6 / L; r *= f; gg *= f; b *= f; }   // keep pale areas readable on the background
-        r = r * .85 + 140 * .15; gg = gg * .85 + 136 * .15; b = b * .85 + 130 * .15; // nudge toward the grey palette
-        P.push({
-          ox: x, oy: y,
-          x: intro ? Math.random() * W : x, y: intro ? Math.random() * H : y,
-          vx: 0, vy: 0, c: `rgb(${r | 0},${gg | 0},${b | 0})`,
-        });
-      }
-    }
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    for (const p of P) {
-      const d = Math.abs(p.x - p.ox) + Math.abs(p.y - p.oy);
-      ctx.globalAlpha = d > 2 ? Math.max(.08, 1 - d / 110) : 1;
-      ctx.fillStyle = p.c;
-      ctx.beginPath();
-      ctx.arc(p.x + size / 2, p.y + size / 2, size / 2, 0, 6.2832);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-  }
-
-  function step() {
-    let moving = false;
-    const R2 = R * R;
-    for (const p of P) {
-      if (mouse.on) {
-        const dx = p.x - mouse.x, dy = p.y - mouse.y, d2 = dx * dx + dy * dy;
-        if (d2 < R2) {
-          const d = Math.sqrt(d2) || 1, f = (1 - d / R) * FORCE;
-          p.vx += dx / d * f + (Math.random() - .5) * f * .6;
-          p.vy += dy / d * f + (Math.random() - .5) * f * .6;
-        }
-      }
-      p.vx = (p.vx + (p.ox - p.x) * SPRING) * DAMP;
-      p.vy = (p.vy + (p.oy - p.y) * SPRING) * DAMP;
-      p.x += p.vx; p.y += p.vy;
-      if (!moving && (Math.abs(p.vx) + Math.abs(p.vy) > .02 || Math.abs(p.x - p.ox) + Math.abs(p.y - p.oy) > .3)) moving = true;
-    }
-    draw();
-    return moving;
-  }
-
-  function tick() {
-    if ((step() || mouse.on) && visible) requestAnimationFrame(tick);
-    else running = false;
-  }
-
-  function wake() { if (!running && !reduce) { running = true; requestAnimationFrame(tick); } }
-
-  function point(e) {
-    const r = cvs.getBoundingClientRect();
-    const t = e.touches ? e.touches[0] : e;
-    mouse.x = t.clientX - r.left; mouse.y = t.clientY - r.top;
-    mouse.on = mouse.x > -R && mouse.x < W + R && mouse.y > -R && mouse.y < H + R;
-    if (mouse.on) wake();
-  }
-  addEventListener('mousemove', point, { passive: true });
-  cvs.addEventListener('touchmove', point, { passive: true });
-  cvs.addEventListener('touchend', () => { mouse.on = false; });
-  document.addEventListener('mouseleave', () => { mouse.on = false; });
-
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) wake(); }).observe(cvs);
-
-  let rt;
-  addEventListener('resize', () => {
-    clearTimeout(rt);
-    rt = setTimeout(() => { const w = Math.floor(cvs.clientWidth); if (w !== W) { build(false); draw(); } }, 150);
-  });
-
-  img.onload = () => document.fonts.load('800 100px Manrope').then(() => {
-    build(!reduce);
-    draw();
-    wake();
-  });
-  img.src = PHOTO;
-})();
-</script>
+<footer><span>© 2026 Jiheng Li</span><a href="https://github.com/lijiheng972-hub">GitHub</a><a href="cv.pdf">CV</a><a href="#top">Back to top</a></footer>
 </body>
 </html>
