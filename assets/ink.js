@@ -1,5 +1,5 @@
 // Let the real type show through everywhere except the small wake of the pointer.
-const nameplate = document.querySelector('.name');
+const nameplate = document.querySelector('.brush');
 const letters = nameplate.firstElementChild;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const pointer = {x: 0, y: 0, active: false};
@@ -18,18 +18,18 @@ function measure() {
   const w = box.width + 80, h = box.height + 80;
   ink.width = w * ratio;
   ink.height = h * ratio;
-  ink.style.width = w + 'px';
-  ink.style.height = h + 'px';
+  ink.style.width = 'calc(100% + 80px)';
+  ink.style.height = 'calc(100% + 80px)';
   ctx.scale(ratio,ratio);
-  radius = Math.min(size * .23, 42);
+  radius = Math.min(size * .25, 28);
   const sample = document.createElement('canvas');
   sample.width = w; sample.height = h;
   const s = sample.getContext('2d');
-  s.font = '500 ' + size + 'px Cormorant';
+  s.font = '400 ' + size + 'px Brush';
   s.letterSpacing = type.letterSpacing;
-  const metrics = s.measureText('Jiheng Li');
+  const metrics = s.measureText(letters.textContent);
   const baseline = h/2 + (metrics.fontBoundingBoxAscent - metrics.fontBoundingBoxDescent)/2;
-  s.fillText('Jiheng Li', 40, baseline);
+  s.fillText(letters.textContent, 40, baseline);
   const pixels = s.getImageData(0,0,sample.width,sample.height).data;
   grains = [];
   for(let i=3;i<pixels.length;i+=4) {
@@ -39,7 +39,7 @@ function measure() {
 }
 function draw(){
   ctx.clearRect(0,0,ink.width,ink.height);
-  ctx.fillStyle = '#122d50';
+  ctx.fillStyle = '#271f18';
   strength += ((pointer.active ? 1 : 0) - strength) * .2;
   const area = radius * strength;
   letters.style.maskImage = area < 1 ? '' :

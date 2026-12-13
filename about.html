@@ -1,25 +1,48 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About · Jiheng Li</title>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>镜头以外 · Out of Frame — 李继亨 Jiheng Li · About</title>
+<meta name="description" content="李继亨个人展览《再看一眼》 · A Second Look, an exhibition of photographs and research by Jiheng Li at HUST, Wuhan. About.">
+<link rel="preload" as="image" href="assets/room.webp">
+<link rel="preload" as="font" href="assets/fonts/brush.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=7">
 <link rel="icon" href="assets/seal.svg">
+<script>try{if(localStorage.getItem('gallery-language')==='en')document.documentElement.lang='en'}catch{}</script>
+<script src="assets/gallery.js" defer></script>
+<script src="assets/ink.js?v=7" defer></script>
+
 </head>
-<body id="top">
+<body class="portrait">
 <header class="mast">
-  <a class="signature" href="index.html" aria-label="Jiheng Li, home">J. Li</a>
-  <nav aria-label="Main">
-    <a href="index.html">Home</a>
-    <a href="research.html">Research</a>
-    <a href="photos.html">Photography</a>
-    <a href="about.html" aria-current="page">About</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
+ <a class="signature" href="index.html" aria-label="李继亨 Jiheng Li">Jiheng Li</a>
+ <nav aria-label="展厅 / Rooms"><a href="index.html"><span lang="zh">序厅</span><span lang="en">Entrance</span></a><a href="photos.html"><span lang="zh">摄影</span><span lang="en">Photography</span></a><a href="research.html"><span lang="zh">研究</span><span lang="en">Research</span></a><a href="about.html" aria-current="page"><span lang="zh">自述</span><span lang="en">About</span></a><a href="#contact"><span lang="zh">联系</span><span lang="en">Contact</span></a></nav>
+ <button class="language" aria-label="切换语言 / Change language"><span>中</span><i></i><span>EN</span></button>
 </header>
-<main class="folio">
-  <div class="about">
+<main>
+ <section class="label" aria-labelledby="title">
+  <div class="by"><span lang="zh">关于李继亨</span><span lang="en">About Jiheng Li</span></div>
+  <h1 id="title"><span class="brush"><span>镜头以外</span></span><em>Out of Frame</em></h1>
+  <div class="invitation">
+   <p id="first"><span lang="zh">这一次，换我站在镜头前。</span><span lang="en">This time, I’m on the other side of the lens.</span></p>
+   <p><span lang="zh">我在武汉的华中科技大学读书，学的是智能科学与技术。平日里琢磨机器怎么看世界，得空了，就带上相机出门，自己看。</span><span lang="en">I study Intelligence Science and Technology at HUST in Wuhan. Some days I try to understand how a machine sees the world. On others I pick up my camera and go looking for myself.</span></p>
+  </div>
+  <button class="walk" data-panel="bio"><span lang="zh">读我的自述</span><span lang="en">Read my story</span></button>
+ </section>
+ <figure class="exhibit">
+  <button class="frame" aria-label="放大作品 / View full size"><img id="art" fetchpriority="high" src="assets/me.jpg" alt="Jiheng Li sitting beneath trees on a city street at night"></button>
+  <figcaption><div id="caption" aria-live="polite"><span lang="zh">树下的我</span><span lang="en">Under the Trees</span><i></i><span lang="zh">ONETWO 摄</span><span lang="en">Photograph by ONETWO</span></div></figcaption>
+ </figure>
+</main>
+<div class="tour">
+ <a class="before" href="research.html" aria-label="上一厅 / Research"></a>
+ <span class="count">04</span><span class="progress" style="--at:100%"></span><span>04</span>
+ <a class="after" href="index.html" aria-label="下一厅 / Entrance"></a>
+</div>
+<dialog id="bio" aria-labelledby="bio-heading">
+ <div class="bar"><h2 id="bio-heading"><span lang="zh">展览背后</span><span lang="en">Behind the exhibition</span></h2><button class="close" aria-label="关闭 / Close" autofocus>×</button></div>
+ <div class="paper">  <div class="about">
     <aside class="side">
       <figure>
         <img src="assets/me.jpg" alt="Jiheng Li sitting on a stool on a tree-lined street at night" width="900" height="1125">
@@ -27,47 +50,59 @@
       </figure>
 
       <dl class="facts">
-        <div><dt>Now</dt><dd>Year 3 undergraduate, class of 2028</dd></div>
-        <div><dt>School</dt><dd>Huazhong University of Science and Technology, School of Computer Science</dd></div>
-        <div><dt>Major</dt><dd>Intelligence Science &amp; Technology</dd></div>
+        <div><dt><span lang="zh">年级</span><span lang="en">Now</span></dt><dd><span lang="zh">本科三年级 · 2028 届</span><span lang="en">Year 3 undergraduate, class of 2028</span></dd></div>
+        <div><dt><span lang="zh">院校</span><span lang="en">School</span></dt><dd><span lang="zh">华中科技大学计算机科学与技术学院</span><span lang="en">Huazhong University of Science and Technology, School of Computer Science</span></dd></div>
+        <div><dt><span lang="zh">专业</span><span lang="en">Major</span></dt><dd><span lang="zh">智能科学与技术</span><span lang="en">Intelligence Science &amp; Technology</span></dd></div>
         <div><dt>GPA</dt><dd>4.28 / 5.00</dd></div>
-        <div><dt>Email</dt><dd><a href="mailto:ljh20050406@163.com">ljh20050406@163.com</a></dd></div>
+        <div><dt><span lang="zh">邮箱</span><span lang="en">Email</span></dt><dd><a href="mailto:ljh20050406@163.com">ljh20050406@163.com</a></dd></div>
         <div><dt>GitHub</dt><dd><a href="https://github.com/lijiheng972-hub">lijiheng972-hub</a></dd></div>
       </dl>
     </aside>
 
     <div class="prose">
-      <h1>Jiheng <em>Li</em> <span lang="zh">李继亨</span></h1>
-      <p>I'm a third-year student in Intelligence Science &amp; Technology at HUST. My research so far has one thing in common: the interesting part was rarely the model. It was the data that went into it, or the experiment that was supposed to show it worked.</p>
-      <p>On the world-model side, that meant building the pipeline that turns thousands of hours of YouTube gameplay into training clips. On the GUI-agent side, it meant finding that most of a reported gain came from the prompt around the skill, not the skill. At NC State it meant asking what a detector should do when the robot drives into a region where it can't see well.</p>
-      <p>I'm looking for research internships and RA positions in world models, multimodal agents, or robot perception, where I can keep working on questions like these.</p>
-
-      <h2>Selected courses</h2>
+      <h2>李继亨 <em>Jiheng Li</em></h2>
+      <p><span lang="zh">我叫李继亨，在华中科技大学读大三。摄影和研究，常常把我带到同一个地方。</span><span lang="en">I’m a third-year undergraduate in Intelligence Science and Technology at Huazhong University of Science and Technology in Wuhan. I study machine vision and make portraits.</span></p>
+      <p><span lang="zh">在北卡州立大学做暑研时，有个问题一直吸引我。一个人从亮处走进暗处，机器人看不清他了。刚才清清楚楚看见的那几步，能不能帮它把人认出来？</span><span lang="en">At NC State, one question stayed with me. A person walks out of the light and into shadow. Could the few steps a robot saw clearly help it keep track of the person it can barely see now?</span></p>
+      <p><span lang="zh">拍照时，我喜欢站在光暗交界的地方。后来才发现，我在实验室里也常常停在那里。</span><span lang="en">With a camera in hand, I like to stand at the edge of the light. It took me a while to notice how often I stop there in the lab, too.</span></p>
+      <h2><span lang="zh">几门课</span><span lang="en">Selected courses</span></h2>
       <div class="grades">
-        <div class="grade"><span>Machine Learning</span><b>97</b></div>
-        <div class="grade"><span>Discrete Mathematics</span><b>95</b></div>
-        <div class="grade"><span>ML Course Design</span><b>94</b></div>
-        <div class="grade"><span>Numerical Analysis</span><b>93</b></div>
-        <div class="grade"><span>Computer Systems</span><b>92</b></div>
-        <div class="grade"><span>Algorithms</span><b>90</b></div>
+        <div class="grade"><span><span lang="zh">机器学习</span><span lang="en">Machine Learning</span></span><b>97</b></div>
+        <div class="grade"><span><span lang="zh">离散数学</span><span lang="en">Discrete Mathematics</span></span><b>95</b></div>
+        <div class="grade"><span><span lang="zh">机器学习课程设计</span><span lang="en">ML Course Design</span></span><b>94</b></div>
+        <div class="grade"><span><span lang="zh">数值分析</span><span lang="en">Numerical Analysis</span></span><b>93</b></div>
+        <div class="grade"><span><span lang="zh">计算机系统基础</span><span lang="en">Computer Systems</span></span><b>92</b></div>
+        <div class="grade"><span><span lang="zh">算法</span><span lang="en">Algorithms</span></span><b>90</b></div>
       </div>
 
-      <h2>Outside the <em>lab</em></h2>
+      <h2><span lang="zh">课桌以外</span><span lang="en">Outside the <em>lab</em></span></h2>
       <div class="misc">
         <div class="pic">
-          <div><b>Debate team captain</b><span>School of CS · 2024 — now</span><p>I run practice and coach teammates on argument structure. Two of them won Best Debater at inter-school tournaments during my term.</p></div>
-          <figure class="snap"><img src="assets/life-debate.jpg" alt="Jiheng at a debate, seated behind a third-speaker placard" width="720" height="900" loading="lazy"><figcaption>third speaker</figcaption></figure>
+          <div><b><span lang="zh">学院辩论队队长</span><span lang="en">Debate team captain</span></b><span><span lang="zh">计算机学院 · 2024 年至今</span><span lang="en">School of CS · 2024 — now</span></span><p><span lang="zh">我带队训练，和队员一起推敲论证里每一步的来由。任期内，两名队员在校际比赛中获评最佳辩手。</span><span lang="en">I run practice and coach teammates on argument structure. Two of them won Best Debater at inter-school tournaments during my term.</span></p></div>
+          <figure class="snap"><img src="assets/life-debate.jpg" alt="Jiheng at a debate, seated behind a third-speaker placard" width="720" height="900" loading="lazy"><figcaption><span lang="zh">三辩</span><span lang="en">third speaker</span></figcaption></figure>
         </div>
-        <div><b>Student union, HR &amp; liaison</b><span>School of CS · 2024 — now</span><p>Run recruitment and day-to-day operations for my group; chaired several school-wide union assemblies.</p></div>
+        <div><b><span lang="zh">学生会人力资源与外联工作</span><span lang="en">Student union, HR &amp; liaison</span></b><span><span lang="zh">计算机学院 · 2024 年至今</span><span lang="en">School of CS · 2024 — now</span></span><p><span lang="zh">负责小组招新与日常事务，也曾多次主持学院学生会大会。</span><span lang="en">Run recruitment and day-to-day operations for my group; chaired several school-wide union assemblies.</span></p></div>
         <div class="pic">
-          <div><b>Portrait photography</b><span>behind the camera</span><p>When I'm not running experiments I'm usually out shooting portraits: mountains, old rooms, stairwells, streets. A few I still like are on the <a href="photos.html">Photos</a> page.</p></div>
-          <figure class="snap"><img src="assets/life-shooting.jpg" alt="Jiheng shooting with a camera, leaning on a lamp post by the water" width="1320" height="735" loading="lazy" style="object-position: 52% center"><figcaption>on the other side</figcaption></figure>
+          <div><b><span lang="zh">人像摄影</span><span lang="en">Portrait photography</span></b><span><span lang="zh">在取景器后面</span><span lang="en">behind the camera</span></span><p><span lang="zh">山脚下、旧房间、楼梯转角。只要有一扇窗，就有了拍照的理由。</span><span lang="en">A mountain path, an old room, a turn in the stairs. Sometimes a single window is reason enough to take out the camera.</span></p></div>
+          <figure class="snap"><img src="assets/life-shooting.jpg" alt="Jiheng shooting with a camera, leaning on a lamp post by the water" width="1320" height="735" loading="lazy" style="object-position: 52% center"><figcaption><span lang="zh">镜头之后</span><span lang="en">on the other side</span></figcaption></figure>
         </div>
-        <div><b>Honors &amp; languages</b><p>Outstanding Student Cadre, Freshman Scholarship. CET-6 616. Python, C/C++.</p></div>
+        <div><b><span lang="zh">荣誉与语言</span><span lang="en">Honors &amp; languages</span></b><p><span lang="zh">优秀学生干部、新生奖学金。英语六级 616 分，编程语言为 Python、C/C++。</span><span lang="en">Outstanding Student Cadre, Freshman Scholarship. CET-6 616. Python, C/C++.</span></p></div>
       </div>
     </div>
   </div>
-</main>
-<footer><span>© 2026 Jiheng Li</span><a href="https://github.com/lijiheng972-hub">GitHub</a><a href="cv.pdf">CV</a><a href="#top">Back to top</a></footer>
+</div>
+</dialog>
+<dialog id="contact" aria-labelledby="contact-heading">
+ <div class="bar"><h2 id="contact-heading"><span lang="zh">展览散场以后</span><span lang="en">After the exhibition</span></h2><button class="close" aria-label="关闭 / Close" autofocus>×</button></div>
+ <div class="paper"><p><span lang="zh">如果有一张照片让你多停了一会儿，我很想知道是哪一张。</span><span lang="en">If you lingered over a photograph, I’d love to know which one.</span></p><p><span lang="zh">我也在寻找世界模型、多模态智能体和机器人感知方向的科研实习与研究助理机会。欢迎来信。</span><span lang="en">I’m also looking for research internships and assistantships in world models, multimodal agents, and robot perception. I’d be glad to hear from you.</span></p><div class="social">
+        <a href="mailto:ljh20050406@163.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>ljh20050406@163.com</a>
+        <a href="https://github.com/lijiheng972-hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.94.1-.74.4-1.24.72-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18a10.93 10.93 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.68 5.37-5.23 5.65.41.36.78 1.05.78 2.12v3.16c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg>GitHub</a>
+        <a href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>CV</a>
+      </div></div>
+</dialog>
+<dialog id="viewer" aria-label="作品 / Artwork">
+ <button class="close" aria-label="关闭 / Close" autofocus>×</button>
+ <img id="full" alt="">
+
+</dialog>
 </body>
 </html>

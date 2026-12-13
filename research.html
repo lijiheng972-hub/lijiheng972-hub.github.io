@@ -1,63 +1,82 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Research · Jiheng Li</title>
-<meta name="description" content="Research by Jiheng Li: WanderBench and WanderLand, video world models, GUI agents, and robot perception.">
-<link rel="stylesheet" href="assets/style.css?v=6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回望之处 · Looking Back — 李继亨 Jiheng Li · Research</title>
+<meta name="description" content="李继亨个人展览《再看一眼》 · A Second Look, an exhibition of photographs and research by Jiheng Li at HUST, Wuhan. Research.">
+<link rel="preload" as="image" href="assets/room.webp">
+<link rel="preload" as="font" href="assets/fonts/brush.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=7">
 <link rel="icon" href="assets/seal.svg">
+<script>try{if(localStorage.getItem('gallery-language')==='en')document.documentElement.lang='en'}catch{}</script>
+<script src="assets/gallery.js" defer></script>
+<script src="assets/ink.js?v=7" defer></script>
+
 </head>
-<body id="top">
+<body class="research">
 <header class="mast">
-  <a class="signature" href="index.html" aria-label="Jiheng Li, home">J. Li</a>
-  <nav aria-label="Main">
-    <a href="index.html">Home</a>
-    <a href="research.html" aria-current="page">Research</a>
-    <a href="photos.html">Photography</a>
-    <a href="about.html">About</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
+ <a class="signature" href="index.html" aria-label="李继亨 Jiheng Li">Jiheng Li</a>
+ <nav aria-label="展厅 / Rooms"><a href="index.html"><span lang="zh">序厅</span><span lang="en">Entrance</span></a><a href="photos.html"><span lang="zh">摄影</span><span lang="en">Photography</span></a><a href="research.html" aria-current="page"><span lang="zh">研究</span><span lang="en">Research</span></a><a href="about.html"><span lang="zh">自述</span><span lang="en">About</span></a><a href="#contact"><span lang="zh">联系</span><span lang="en">Contact</span></a></nav>
+ <button class="language" aria-label="切换语言 / Change language"><span>中</span><i></i><span>EN</span></button>
 </header>
-<main class="folio research">
-  <div class="page-head">
-    <h1>Research <em>log</em></h1>
-    <p>I study how models interpret what they see, from a camera moving through a scene to an agent navigating a desktop.</p>
-    <nav class="contents" aria-label="Research topics">
-      <a href="#wanderbench">WanderBench</a><a href="#gui-agents">GUI agents</a><a href="#perception">Robotics</a><a href="#dynamix">DynamiX</a><a href="#code-summaries">Code summaries</a><a href="#faithfulness">AI security</a>
-    </nav>
+<main>
+ <section class="label" aria-labelledby="title">
+  <div class="by"><span lang="zh">研究展厅</span><span lang="en">Research</span></div>
+  <h1 id="title"><span class="brush"><span>回望之处</span></span><em>Looking Back</em></h1>
+  <div class="invitation">
+   <p id="first"><span lang="zh">假如镜头跟着小舟走了一程，又回到岸边，山应该还在原处。可那艘船，已经往前走了。</span><span lang="en">Suppose the camera follows a boat, then turns back to shore. The mountains should be where we left them. The boat should have moved on.</span></p>
+   <p><span lang="zh">我想知道，视频世界模型能不能既记得山，也记得时间。</span><span lang="en">How do we teach a world model to remember both the mountain and the passage of time?</span></p>
   </div>
+  <a class="paper-link" href="#wanderbench">WanderBench <span>CVPR 2027 · <span lang="zh">在审</span><span lang="en">Under review</span></span></a><button class="walk" data-panel="notes"><span lang="zh">翻阅研究手记</span><span lang="en">Read the research notes</span></button>
+ </section>
+ <figure class="exhibit">
+  <button class="frame" aria-label="放大作品 / View full size"><img id="art" fetchpriority="high" src="assets/lake.webp" alt="A fishing boat on a blue mountain lake beneath a red sun"></button>
+  <figcaption><div id="caption" aria-live="polite"><span lang="zh">舟行，山留</span><span lang="en">The Boat Moves On</span><i></i><span lang="zh">研究插画</span><span lang="en">Exhibition illustration</span></div></figcaption>
+ </figure>
+</main>
+<div class="tour">
+ <a class="before" href="photos.html" aria-label="上一厅 / Photography"></a>
+ <span class="count">03</span><span class="progress" style="--at:75%"></span><span>04</span>
+ <a class="after" href="about.html" aria-label="下一厅 / About"></a>
+</div>
+<dialog id="notes" aria-labelledby="notes-heading">
+ <div class="bar"><h2 id="notes-heading"><span lang="zh">研究手记</span><span lang="en">Research notes</span></h2><button class="close" aria-label="关闭 / Close" autofocus>×</button></div>
+ <div class="paper">
+    <nav class="contents" aria-label="Research topics">
+      <a href="#wanderbench">WanderBench</a><a href="#gui-agents"><span lang="zh">桌面智能体</span><span lang="en">GUI agents</span></a><a href="#perception"><span lang="zh">机器人感知</span><span lang="en">Robotics</span></a><a href="#dynamix">DynamiX</a><a href="#code-summaries"><span lang="zh">代码摘要</span><span lang="en">Code summaries</span></a><a href="#faithfulness"><span lang="zh">人工智能安全</span><span lang="en">AI security</span></a>
+    </nav>
   <div class="entries">
 
     <article class="entry" id="wanderbench">
       <div class="spine">
         <span class="when">11.2026</span>
-        <span class="tag">World models</span>
-        <span class="tag">Benchmark + method</span>
+        <span class="tag"><span lang="zh">世界模型</span><span lang="en">World models</span></span>
+        <span class="tag"><span lang="zh">评测与方法</span><span lang="en">Benchmark + method</span></span>
       </div>
       <div class="body">
-        <div class="submission-badge">CVPR 2027 · Under review</div>
-        <h2>WanderBench: Can World Models Explore Dynamic Worlds from Video?</h2>
-        <div class="role">Co-first author · Core project contributor</div>
-        <p class="q">Can a world model explore a recorded scene from new viewpoints while staying faithful to what actually happened?</p>
-        <p class="sum">As a co-first author and a driving contributor to this project, I helped advance the research from evaluating video-conditioned world exploration to improving it. Our work introduces WanderBench, a benchmark for source-faithful exploration, and WanderLand, a training-free framework that preserves source dynamics and improves consistency when revisiting a scene.</p>
+        <div class="submission-badge"><span lang="zh">CVPR 2027 · 在审</span><span lang="en">CVPR 2027 · Under review</span></div>
+        <h2><span lang="zh">WanderBench：换个视角，故事还会照常发生吗？</span><span lang="en">WanderBench: Can World Models Explore Dynamic Worlds from Video?</span></h2>
+        <div class="role"><span lang="zh">共同第一作者 · 项目主要推进者</span><span lang="en">Co-first author · Core project contributor</span></div>
+        <p class="q"><span lang="zh">船从柱子后面经过。等镜头绕到另一侧，它该出现在哪里？</span><span lang="en">A boat slips behind a pillar. When the camera comes around the other side, where should the boat be?</span></p>
+        <p class="sum"><span lang="zh">我们用 WanderBench 检验模型在改变视角时，能否保留原视频里的人物和事件。我参与推进了从评测到方法设计的工作。我们提出的 WanderLand 无需训练，能跟随原片的时间线，并在重访时复用先前见过的静态场景。</span><span lang="en">I helped lead the work on WanderBench, which tests whether a model can move through a recorded scene while keeping its events intact. We also developed WanderLand, a training-free method that follows the timing of the source video and remembers what the camera has already seen.</span></p>
         <div class="nums">
-          <div class="num"><b>745</b><span>source videos across 3 difficulty tiers</span></div>
-          <div class="num"><b>6 dimensions · 24 metrics</b><span>evaluation validated against human judgments</span></div>
-          <div class="num"><b>+8.3 points</b><span>largest gain in source-dynamics fidelity</span></div>
+          <div class="num"><b>745</b><span><span lang="zh">段源视频，分为三个难度等级</span><span lang="en">source videos across 3 difficulty tiers</span></span></div>
+          <div class="num"><b><span lang="zh">6 个维度 · 24 项指标</span><span lang="en">6 dimensions · 24 metrics</span></b><span><span lang="zh">与人工判断对照验证</span><span lang="en">evaluation validated against human judgments</span></span></div>
+          <div class="num"><b><span lang="zh">+8.3 分</span><span lang="en">+8.3 points</span></b><span><span lang="zh">源视频动态保真度的最大提升</span><span lang="en">largest gain in source-dynamics fidelity</span></span></div>
         </div>
         <div class="paper-links" aria-label="Paper resources">
-          <a href="https://arxiv.org/abs/2611.12557">Read on arXiv</a>
+          <a href="https://arxiv.org/abs/2611.12557"><span lang="zh">阅读论文</span><span lang="en">Read on arXiv</span></a>
           <a href="https://arxiv.org/pdf/2611.12557">PDF</a>
           <span>arXiv · November 2026</span>
         </div>
         <details>
-          <summary>Details</summary>
+          <summary><span lang="zh">实验细节</span><span lang="en">Details</span></summary>
           <ul>
-            <li>WanderBench pairs real and AI-generated source videos with keyboard-controlled camera routes, including random exploration and out-and-back revisits. It tests identity, event progression, and consistency alongside visual quality and camera control.</li>
-            <li>Evaluation of eight models exposes two shared weaknesses: camera control and source dynamics deteriorate over longer rollouts, and revisited places change appearance.</li>
-            <li>WanderLand anchors each frame to the source at the same instant and reuses previously generated static content on revisits, without updating model parameters.</li>
-            <li>Across five models, WanderLand improves all six evaluation dimensions, with gains of up to 8.3 points in source-dynamics fidelity and 4.8 points in dynamic revisit consistency.</li>
+            <li><span lang="zh">将真实和生成视频与可控相机轨迹配对，在自由探索与原路折返时评测身份、事件进程、场景一致性、画质和相机控制。</span><span lang="en">WanderBench pairs real and AI-generated source videos with keyboard-controlled camera routes, including random exploration and out-and-back revisits. It tests identity, event progression, and consistency alongside visual quality and camera control.</span></li>
+            <li><span lang="zh">测试八个模型后发现，生成时间越长，相机控制与事件还原能力越弱。再次回到原地时，场景的外观也会改变。</span><span lang="en">Evaluation of eight models exposes two shared weaknesses: camera control and source dynamics deteriorate over longer rollouts, and revisited places change appearance.</span></li>
+            <li><span lang="zh">WanderLand 把生成帧与源视频的同一时刻对齐，重访时复用已有静态内容，无需更新模型参数。</span><span lang="en">WanderLand anchors each frame to the source at the same instant and reuses previously generated static content on revisits, without updating model parameters.</span></li>
+            <li><span lang="zh">在五个模型上，六个维度均有提升。源动态保真度最高提升 8.3 分，动态重访一致性最高提升 4.8 分。</span><span lang="en">Across five models, WanderLand improves all six evaluation dimensions, with gains of up to 8.3 points in source-dynamics fidelity and 4.8 points in dynamic revisit consistency.</span></li>
           </ul>
         </details>
         <div class="keywords"><span>Video world models</span><span>Benchmark design</span><span>Training-free inference</span><span>Spatiotemporal consistency</span></div>
@@ -67,27 +86,27 @@
     <article class="entry" id="gui-agents">
       <div class="spine">
         <span class="when">07.2026 — now</span>
-        <span class="tag">GUI agents</span>
-        <span class="tag">Evaluation</span>
+        <span class="tag"><span lang="zh">桌面智能体</span><span lang="en">GUI agents</span></span>
+        <span class="tag"><span lang="zh">评测</span><span lang="en">Evaluation</span></span>
       </div>
       <div class="body">
-        <h2>Are multimodal skills necessary for GUI agents?</h2>
-        <div class="role">Independent research</div>
-        <p class="q">When a GUI agent gets better with "skills", how much of the gain is the skill, and how much is the prompt around it?</p>
-        <p class="sum">The no-skill baseline and the skill condition in OSWorld were not equivalent at the prompt level. After splitting the prompt into switchable modules, most of the reported gain came from scaffolding, not from skill knowledge.</p>
+        <h2><span lang="zh">桌面智能体需要看图学技能吗？</span><span lang="en">Are multimodal skills necessary for GUI agents?</span></h2>
+        <div class="role"><span lang="zh">独立研究</span><span lang="en">Independent research</span></div>
+        <p class="q"><span lang="zh">如果把技能拿掉，只留下那段教它如何使用技能的提示，智能体会忘掉多少？</span><span lang="en">If I leave the instructions in place and take the skill away, how much does the agent forget?</span></p>
+        <p class="sum"><span lang="zh">我把 OSWorld 实验中的四组提示拆开，逐一打开和关闭。原先归给技能的提升，有一半以上来自提示的组织方式。</span><span lang="en">The no-skill baseline and the skill condition in OSWorld were not equivalent at the prompt level. After splitting the prompt into switchable modules, most of the reported gain came from scaffolding, not from skill knowledge.</span></p>
         <div class="nums">
-          <div class="num"><b>≈58%</b><span>of the gain is prompt scaffolding</span></div>
-          <div class="num"><b>360</b><span>tasks in the ablation</span></div>
-          <div class="num"><b>4</b><span>scaffolds made switchable</span></div>
+          <div class="num"><b>≈58%</b><span><span lang="zh">的增益来自提示结构</span><span lang="en">of the gain is prompt scaffolding</span></span></div>
+          <div class="num"><b>360</b><span><span lang="zh">项消融实验任务</span><span lang="en">tasks in the ablation</span></span></div>
+          <div class="num"><b>4</b><span><span lang="zh">组可独立切换的提示</span><span lang="en">scaffolds made switchable</span></span></div>
         </div>
         <details>
-          <summary>Details</summary>
+          <summary><span lang="zh">实验细节</span><span lang="en">Details</span></summary>
           <ul>
-            <li>Refactored four prompt scaffolds into independent switches and ran a 360-task ablation on OSWorld to separate scaffolding from skill knowledge.</li>
-            <li>Traced failures to concrete mechanisms: output-parse errors, premature self-termination, and the execution harness. A large share of tasks fail under every condition, which points at the agent–environment interface more than at visual perception.</li>
-            <li>Audited the text-only condition in code: it only injects SKILL.md, and some visual cues refer to a reference image instead of the runtime UI. So the original comparison cannot rule multimodal skills in or out.</li>
-            <li>Now: Skill Verbalization, which turns visual references into text under a five-type schema (each type ablatable), plus an offline discriminability check with hard negatives. The score is meant as a routing signal for when to call the multimodal path. Per-task flip rate is used to measure how stable a conclusion is.</li>
-            <li>Infrastructure: reproducible OSWorld pipeline on VMware Fusion with Qwen3-VL-8B behind an OpenAI-compatible API.</li>
+            <li><span lang="zh">在 OSWorld 上完成 360 项任务的消融实验，区分四组提示结构与技能知识的影响。</span><span lang="en">Refactored four prompt scaffolds into independent switches and ran a 360-task ablation on OSWorld to separate scaffolding from skill knowledge.</span></li>
+            <li><span lang="zh">检查输出解析错误、过早停止和执行环境故障。部分任务在所有条件下都失败，问题可能出在智能体与环境的接口。</span><span lang="en">Traced failures to concrete mechanisms: output-parse errors, premature self-termination, and the execution harness. A large share of tasks fail under every condition, which points at the agent–environment interface more than at visual perception.</span></li>
+            <li><span lang="zh">核查纯文本条件后发现，它只注入 SKILL.md，部分视觉线索指向参考图。因此原始对照不足以判断多模态技能是否必要。</span><span lang="en">Audited the text-only condition in code: it only injects SKILL.md, and some visual cues refer to a reference image instead of the runtime UI. So the original comparison cannot rule multimodal skills in or out.</span></li>
+            <li><span lang="zh">将视觉参考转写成五类可单独消融的文字描述，并用难负例检验辨别能力，探索何时调用多模态路径。</span><span lang="en">Now: Skill Verbalization, which turns visual references into text under a five-type schema (each type ablatable), plus an offline discriminability check with hard negatives. The score is meant as a routing signal for when to call the multimodal path. Per-task flip rate is used to measure how stable a conclusion is.</span></li>
+            <li><span lang="zh">使用 VMware Fusion、OSWorld 和兼容 OpenAI 接口的 Qwen3-VL-8B 搭建评测环境。</span><span lang="en">Infrastructure: reproducible OSWorld pipeline on VMware Fusion with Qwen3-VL-8B behind an OpenAI-compatible API.</span></li>
           </ul>
         </details>
         <div class="keywords"><span>OSWorld</span><span>Qwen3-VL</span><span>Ablation design</span></div>
@@ -98,22 +117,22 @@
       <div class="spine">
         <span class="when">07 — 08.2026</span>
         <span class="tag">NC State · GEARS</span>
-        <span class="tag">Robotics</span>
+        <span class="tag"><span lang="zh">机器人感知</span><span lang="en">Robotics</span></span>
       </div>
       <div class="body">
-        <h2>Task-specific visual perception for mobile robots</h2>
-        <div class="role">Summer research intern · North Carolina State University</div>
-        <p class="sum">Adapted the open-source YOLOv8n to detect people, Unitree Go2 quadrupeds and Scout robots on indoor and outdoor ZED RGB footage, then ran it on a Jetson against live ROS2 streams. The goal was a detector that holds up across scenes, not a new architecture.</p>
+        <h2><span lang="zh">移动机器人如何在明暗之间认出目标</span><span lang="en">Task-specific visual perception for mobile robots</span></h2>
+        <div class="role"><span lang="zh">暑期科研实习 · 北卡罗来纳州立大学</span><span lang="en">Summer research intern · North Carolina State University</span></div>
+        <p class="sum"><span lang="zh">我在室内外用 ZED 相机采集画面，针对行人、Unitree Go2 四足机器人和 Scout 机器人调整 YOLOv8n 检测器，再把它部署到 Jetson 上，接入 ROS2 实时视频。</span><span lang="en">Adapted the open-source YOLOv8n to detect people, Unitree Go2 quadrupeds and Scout robots on indoor and outdoor ZED RGB footage, then ran it on a Jetson against live ROS2 streams. I wanted to know how well the detector would hold up as the robot moved between scenes.</span></p>
         <div class="nums">
-          <div class="num"><b>25.22 → 19.53 ms</b><span>mean latency vs YOLO11n (−22.6%)</span></div>
-          <div class="num"><b>30.4 → 36.3</b><span>FPS on Jetson</span></div>
-          <div class="num"><b>≈90%</b><span>frontal human detection at 6 m</span></div>
+          <div class="num"><b>25.22 → 19.53 ms</b><span><span lang="zh">平均时延较 YOLO11n 降低 22.6%</span><span lang="en">mean latency vs YOLO11n (−22.6%)</span></span></div>
+          <div class="num"><b>30.4 → 36.3</b><span><span lang="zh">Jetson 上的每秒帧数</span><span lang="en">FPS on Jetson</span></span></div>
+          <div class="num"><b>≈90%</b><span><span lang="zh">6 米内正面行人检测率</span><span lang="en">frontal human detection at 6 m</span></span></div>
         </div>
         <details>
-          <summary>Details</summary>
+          <summary><span lang="zh">实验细节</span><span lang="en">Details</span></summary>
           <ul>
-            <li>End-to-end pipeline: video collection, annotation, training, evaluation, Jetson inference. Live ROS2 topics bridged through rosbridge inside Docker.</li>
-            <li>From the failure cases came a follow-up question: when a target walks from a well-lit region into a bad one, can the detection history from the good region, plus LiDAR cues, keep the track alive?</li>
+            <li><span lang="zh">完成视频采集、标注、训练、评测和 Jetson 推理，在 Docker 中用 rosbridge 接入 ROS2。</span><span lang="en">End-to-end pipeline: video collection, annotation, training, evaluation, Jetson inference. Live ROS2 topics bridged through rosbridge inside Docker.</span></li>
+            <li><span lang="zh">当目标走进暗处，先前的检测轨迹与激光雷达线索能否帮助机器人继续跟踪？</span><span lang="en">From the failure cases came a follow-up question: when a target walks from a well-lit region into a bad one, can the detection history from the good region, plus LiDAR cues, keep the track alive?</span></li>
           </ul>
         </details>
         <div class="keywords"><span>YOLOv8n</span><span>ROS2</span><span>Jetson</span><span>Docker</span><span>LiDAR</span></div>
@@ -123,26 +142,26 @@
     <article class="entry" id="dynamix">
       <div class="spine">
         <span class="when">03 — 07.2026</span>
-        <span class="tag">World models</span>
-        <span class="tag">Inverse dynamics</span>
+        <span class="tag"><span lang="zh">世界模型</span><span lang="en">World models</span></span>
+        <span class="tag"><span lang="zh">逆动力学</span><span lang="en">Inverse dynamics</span></span>
       </div>
       <div class="body">
-        <h2>DynamiX and action-controllable world models from gameplay video</h2>
-        <div class="role">Research intern · data engine owner</div>
-        <p class="q">Can diverse, pseudo-labeled gameplay teach a video model what an action does to the world, rather than what it looks like?</p>
-        <p class="sum">DynamiX infers the controls behind a gameplay video across many games. I built GameMotion-A, the data engine that turns raw YouTube gameplay into training clips for it. The follow-up uses DynamiX's pseudo-labels to train an action-conditioned video model and tests whether actions have consistent consequences: undo an action and see if the world comes back, look away and look back.</p>
+        <h2><span lang="zh">DynamiX：从游戏画面倒推玩家的动作</span><span lang="en">DynamiX and action-controllable world models from gameplay video</span></h2>
+        <div class="role"><span lang="zh">科研实习 · 数据引擎负责人</span><span lang="en">Research intern · data engine owner</span></div>
+        <p class="q"><span lang="zh">在游戏里转身再回头，身后的世界还和刚才一样吗？</span><span lang="en">Can diverse, pseudo-labeled gameplay teach a video model what an action does to the world, rather than what it looks like?</span></p>
+        <p class="sum"><span lang="zh">我搭建了 GameMotion-A 数据引擎，把 YouTube 上的游戏录像筛成训练片段。DynamiX 从中推断操作，后续工作再用这些动作标签训练视频模型，检验动作能否产生一致的结果。</span><span lang="en">DynamiX infers the controls behind a gameplay video across many games. I built GameMotion-A, the data engine that turns raw YouTube gameplay into training clips for it. The follow-up uses DynamiX's pseudo-labels to train an action-conditioned video model and tests whether actions have consistent consequences: undo an action and see if the world comes back, look away and look back.</span></p>
         <div class="nums">
-          <div class="num"><b>≈5,800 h</b><span>YouTube gameplay processed</span></div>
-          <div class="num"><b>Qwen3-VL-30B-A3B</b><span>multi-stage clip filter</span></div>
-          <div class="num"><b>CogVideoX-2B</b><span>video backbone</span></div>
+          <div class="num"><b>≈5,800 h</b><span><span lang="zh">处理的游戏视频时长</span><span lang="en">YouTube gameplay processed</span></span></div>
+          <div class="num"><b>Qwen3-VL-30B-A3B</b><span><span lang="zh">多阶段视频筛选</span><span lang="en">multi-stage clip filter</span></span></div>
+          <div class="num"><b>CogVideoX-2B</b><span><span lang="zh">视频生成模型</span><span lang="en">video backbone</span></span></div>
         </div>
         <details>
-          <summary>Details</summary>
+          <summary><span lang="zh">实验细节</span><span lang="en">Details</span></summary>
           <ul>
-            <li>Data engine: frame-level automated quality checks, and a multi-stage feedback-and-filter pipeline on Qwen3-VL with explicit rules for viewpoint, streamer facecam, danmaku comments, scene transitions and UI/HUD.</li>
-            <li>Labeling pipeline: center crop, resample to 15 FPS, cut detection, UI removal with GameCleaner, pseudo-labels from DynamiX. Frame alignment uses a 12-frame window with stride 8, keeping the middle 8 frames; the full action distribution is kept so training can weight by confidence.</li>
-            <li>Model: CogVideoX-2B image-to-video, actions injected through AdaLN. Actions are pooled per type (sum for camera yaw/pitch, mean for held keys, max for presses) to match the 3D VAE's 4× temporal compression. History frames are noised during training so long autoregressive rollouts do not drift.</li>
-            <li>Evaluation: closed-loop reversibility, occlusion-and-reveal consistency, compositional action generalization, zero-shot transfer to unseen games. Geometry is scored with RAFT optical flow, so the model is not judged by the same IDM that labeled its data.</li>
+            <li><span lang="zh">对视频做逐帧质检，利用 Qwen3-VL 检查视角、主播画面、弹幕、转场和界面遮挡。</span><span lang="en">Data engine: frame-level automated quality checks, and a multi-stage feedback-and-filter pipeline on Qwen3-VL with explicit rules for viewpoint, streamer facecam, danmaku comments, scene transitions and UI/HUD.</span></li>
+            <li><span lang="zh">中心裁剪后重采样到每秒 15 帧，检测转场，利用 GameCleaner 去除界面，再用 DynamiX 标注动作。以步长 8 滑动 12 帧窗口，保留中间 8 帧及完整动作分布。</span><span lang="en">Labeling pipeline: center crop, resample to 15 FPS, cut detection, UI removal with GameCleaner, pseudo-labels from DynamiX. Frame alignment uses a 12-frame window with stride 8, keeping the middle 8 frames; the full action distribution is kept so training can weight by confidence.</span></li>
+            <li><span lang="zh">通过 AdaLN 把动作注入 CogVideoX-2B，按动作类型聚合以匹配时间压缩比例，并对历史帧加噪以减少长序列漂移。</span><span lang="en">Model: CogVideoX-2B image-to-video, actions injected through AdaLN. Actions are pooled per type (sum for camera yaw/pitch, mean for held keys, max for presses) to match the 3D VAE's 4× temporal compression. History frames are noised during training so long autoregressive rollouts do not drift.</span></li>
+            <li><span lang="zh">评测闭环可逆性、遮挡后的场景一致性、动作组合和跨游戏迁移。用 RAFT 光流独立评估几何变化。</span><span lang="en">Evaluation: closed-loop reversibility, occlusion-and-reveal consistency, compositional action generalization, zero-shot transfer to unseen games. Geometry is scored with RAFT optical flow, so the model is not judged by the same IDM that labeled its data.</span></li>
           </ul>
         </details>
         <div class="keywords"><span>Qwen3-VL</span><span>InternVL</span><span>FFmpeg</span><span>CogVideoX</span><span>3D VAE</span><span>RAFT</span><span>PyTorch</span></div>
@@ -153,23 +172,23 @@
       <div class="spine">
         <span class="when">01 — 07.2026</span>
         <span class="tag">HUST</span>
-        <span class="tag">LLM for code</span>
+        <span class="tag"><span lang="zh">代码大模型</span><span lang="en">LLM for code</span></span>
       </div>
       <div class="body">
-        <h2>Detecting and reducing hallucination in LLM code summaries</h2>
-        <div class="role">Undergraduate research project · Huazhong University of Science and Technology</div>
-        <p class="sum">A benchmark, a detector and a decoding strategy for summaries that describe code the function does not contain.</p>
+        <h2><span lang="zh">当代码摘要写出了程序里没有的事</span><span lang="en">Detecting and reducing hallucination in LLM code summaries</span></h2>
+        <div class="role"><span lang="zh">本科科研项目 · 华中科技大学</span><span lang="en">Undergraduate research project · Huazhong University of Science and Technology</span></div>
+        <p class="sum"><span lang="zh">一个函数没有做过的事，有时会被模型写进摘要。我们围绕这类错误建立评测集，开发检测器，并在生成过程中尝试减少错误。</span><span lang="en">A benchmark, a detector and a decoding strategy for summaries that describe code the function does not contain.</span></p>
         <div class="nums">
-          <div class="num"><b>17% → 97%</b><span>trigger rate with AST predicate negation</span></div>
-          <div class="num"><b>F1 0.95</b><span>detector on Qwen2.5-Coder-7B</span></div>
-          <div class="num"><b>66% → 59%</b><span>hallucination rate, DeepSeek-Coder-6.7B</span></div>
+          <div class="num"><b>17% → 97%</b><span><span lang="zh">否定抽象语法树中的条件后，错误触发率的变化</span><span lang="en">trigger rate with AST predicate negation</span></span></div>
+          <div class="num"><b>F1 0.95</b><span><span lang="zh">在 Qwen2.5-Coder-7B 上的检测表现</span><span lang="en">detector on Qwen2.5-Coder-7B</span></span></div>
+          <div class="num"><b>66% → 59%</b><span><span lang="zh">DeepSeek-Coder-6.7B 的幻觉率变化</span><span lang="en">hallucination rate, DeepSeek-Coder-6.7B</span></span></div>
         </div>
         <details>
-          <summary>Details</summary>
+          <summary><span lang="zh">实验细节</span><span lang="en">Details</span></summary>
           <ul>
-            <li>Hallu-Eval: 800 human-annotated code–summary pairs. Adversarial tests negate AST predicates to stress the model.</li>
-            <li>Hallu-Det: two-stage rule-augmented evaluator (entity checks, then synonym-mutation refinement). Beats SelfCheckGPT.</li>
-            <li>Hallu-Shield: MDP-style decoding where a trained value model scores candidates at inference time; 71.5% win rate in human evaluation.</li>
+            <li><span lang="zh">Hallu-Eval 收录 800 对人工标注的代码与摘要，使用条件取反来构造对照样本。</span><span lang="en">Hallu-Eval: 800 human-annotated code–summary pairs. Adversarial tests negate AST predicates to stress the model.</span></li>
+            <li><span lang="zh">Hallu-Det 通过规则生成候选，再做同义词和变异检查，表现优于 SelfCheckGPT。</span><span lang="en">Hallu-Det: two-stage rule-augmented evaluator (entity checks, then synonym-mutation refinement). Beats SelfCheckGPT.</span></li>
+            <li><span lang="zh">Hallu-Shield 利用训练得到的价值函数为候选摘要评分，在人工评测中取得 71.5% 的胜率。</span><span lang="en">Hallu-Shield: MDP-style decoding where a trained value model scores candidates at inference time; 71.5% win rate in human evaluation.</span></li>
           </ul>
         </details>
       </div>
@@ -178,18 +197,31 @@
     <article class="entry" id="faithfulness">
       <div class="spine">
         <span class="when">10.2026 — now</span>
-        <span class="tag">AI security</span>
+        <span class="tag"><span lang="zh">人工智能安全</span><span lang="en">AI security</span></span>
 
       </div>
       <div class="body">
-        <h2>Faithfulness of reasoning traces in LLM vulnerability detection</h2>
-        <div class="role">Lab project · AI for security</div>
-        <p class="sum">When an LLM flags a vulnerability and explains why, does the explanation reflect what actually drove the answer?</p>
+        <h2><span lang="zh">大模型给出的解释，可靠吗？</span><span lang="en">Faithfulness of reasoning traces in LLM vulnerability detection</span></h2>
+        <div class="role"><span lang="zh">实验室项目 · 人工智能安全</span><span lang="en">Lab project · AI for security</span></div>
+        <p class="sum"><span lang="zh">当模型指出一处漏洞，又给出一段听来合理的解释时，那段话是否真的反映了它作出判断的依据？</span><span lang="en">When an LLM flags a vulnerability and explains why, does the explanation reflect what actually drove the answer?</span></p>
       </div>
     </article>
 
   </div>
-</main>
-<footer><span>© 2026 Jiheng Li</span><a href="https://github.com/lijiheng972-hub">GitHub</a><a href="cv.pdf">CV</a><a href="#top">Back to top</a></footer>
+</div>
+</dialog>
+<dialog id="contact" aria-labelledby="contact-heading">
+ <div class="bar"><h2 id="contact-heading"><span lang="zh">展览散场以后</span><span lang="en">After the exhibition</span></h2><button class="close" aria-label="关闭 / Close" autofocus>×</button></div>
+ <div class="paper"><p><span lang="zh">如果有一张照片让你多停了一会儿，我很想知道是哪一张。</span><span lang="en">If you lingered over a photograph, I’d love to know which one.</span></p><p><span lang="zh">我也在寻找世界模型、多模态智能体和机器人感知方向的科研实习与研究助理机会。欢迎来信。</span><span lang="en">I’m also looking for research internships and assistantships in world models, multimodal agents, and robot perception. I’d be glad to hear from you.</span></p><div class="social">
+        <a href="mailto:ljh20050406@163.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>ljh20050406@163.com</a>
+        <a href="https://github.com/lijiheng972-hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.94.1-.74.4-1.24.72-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18a10.93 10.93 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.68 5.37-5.23 5.65.41.36.78 1.05.78 2.12v3.16c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg>GitHub</a>
+        <a href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>CV</a>
+      </div></div>
+</dialog>
+<dialog id="viewer" aria-label="作品 / Artwork">
+ <button class="close" aria-label="关闭 / Close" autofocus>×</button>
+ <img id="full" alt="">
+
+</dialog>
 </body>
 </html>

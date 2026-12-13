@@ -1,67 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jiheng Li · 李继亨</title>
-<meta name="description" content="Jiheng Li, undergraduate at HUST in Wuhan. Research on video world models, multimodal agents and robot perception, and photographs made outside the lab.">
-<link rel="preload" as="image" href="assets/lake.webp">
-<link rel="preload" as="font" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>再看一眼 · A Second Look — 李继亨 Jiheng Li · Entrance</title>
+<meta name="description" content="李继亨个人展览《再看一眼》 · A Second Look, an exhibition of photographs and research by Jiheng Li at HUST, Wuhan. Entrance.">
+<link rel="preload" as="image" href="assets/room.webp">
+<link rel="preload" as="font" href="assets/fonts/brush.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=7">
 <link rel="icon" href="assets/seal.svg">
-<script defer src="assets/ink.js"></script>
+<script>try{if(localStorage.getItem('gallery-language')==='en')document.documentElement.lang='en'}catch{}</script>
+<script src="assets/gallery.js" defer></script>
+<script src="assets/ink.js?v=7" defer></script>
+
 </head>
-<body class="home" id="top">
+<body class="index">
 <header class="mast">
-  <a class="signature" href="index.html" aria-label="Jiheng Li, home">J. Li</a>
-  <nav aria-label="Main">
-    <a href="index.html" aria-current="page">Home</a>
-    <a href="research.html">Research</a>
-    <a href="photos.html">Photography</a>
-    <a href="about.html">About</a>
-    <a href="#contact">Contact</a>
-  </nav>
+ <a class="signature" href="index.html" aria-label="李继亨 Jiheng Li">Jiheng Li</a>
+ <nav aria-label="展厅 / Rooms"><a href="index.html" aria-current="page"><span lang="zh">序厅</span><span lang="en">Entrance</span></a><a href="photos.html"><span lang="zh">摄影</span><span lang="en">Photography</span></a><a href="research.html"><span lang="zh">研究</span><span lang="en">Research</span></a><a href="about.html"><span lang="zh">自述</span><span lang="en">About</span></a><a href="#contact"><span lang="zh">联系</span><span lang="en">Contact</span></a></nav>
+ <button class="language" aria-label="切换语言 / Change language"><span>中</span><i></i><span>EN</span></button>
 </header>
 <main>
-  <section class="cover" aria-labelledby="name">
-    <div class="landscape"></div>
-    <div class="intro">
-      <h1 id="name"><span class="name"><span>Jiheng Li</span></span><span class="chop" lang="zh">李继亨</span></h1>
-      <p>I’m a third-year undergraduate at <a href="about.html">HUST</a> in Wuhan, China. I study how machines see and act, from video world models to GUI agents and mobile robots.</p>
-      <div class="social">
-        <a href="mailto:ljh20050406@163.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>Email</a>
+ <section class="label" aria-labelledby="title">
+  <div class="by"><span lang="zh">李继亨的个人展览</span><span lang="en">An exhibition by Jiheng Li</span></div>
+  <h1 id="title"><span class="brush"><span>再看一眼</span></span><span class="chop" aria-label="李继亨">李继亨</span><em>A Second Look</em></h1>
+  <div class="invitation">
+   <p id="first"><span lang="zh">第一眼，你也许看见了那一面红帆。<br>再看一眼，海风正从两道拱门之间穿过。</span><span lang="en">Perhaps you noticed the red sail first. Look again. A sea breeze is slipping through the arches.</span></p>
+   <p><span lang="zh">我是李继亨。想请你慢慢走一圈，看看我拍下的人，听我讲几个至今还在想的问题。</span><span lang="en">I’m Jiheng Li. Come take a slow walk with me, past the people I’ve photographed and the questions I keep coming back to.</span></p>
+  </div>
+  <a class="walk" href="photos.html"><span lang="zh">开始观展</span><span lang="en">Enter the exhibition</span></a>
+ </section>
+ <figure class="exhibit">
+  <button class="frame" aria-label="放大作品 / View full size"><img id="art" fetchpriority="high" src="assets/arches.webp" alt="Sunlight on a terracotta floor and a distant red sail framed by two arches"></button>
+  <figcaption><div id="caption" aria-live="polite"><span lang="zh">海风穿堂</span><span lang="en">Through the Arches</span><i></i><span lang="zh">序厅插画</span><span lang="en">Exhibition illustration</span></div></figcaption>
+ </figure>
+</main>
+<div class="tour">
+ <a class="before" href="about.html" aria-label="上一厅 / About"></a>
+ <span class="count">01</span><span class="progress" style="--at:25%"></span><span>04</span>
+ <a class="after" href="photos.html" aria-label="下一厅 / Photography"></a>
+</div>
+
+<dialog id="contact" aria-labelledby="contact-heading">
+ <div class="bar"><h2 id="contact-heading"><span lang="zh">展览散场以后</span><span lang="en">After the exhibition</span></h2><button class="close" aria-label="关闭 / Close" autofocus>×</button></div>
+ <div class="paper"><p><span lang="zh">如果有一张照片让你多停了一会儿，我很想知道是哪一张。</span><span lang="en">If you lingered over a photograph, I’d love to know which one.</span></p><p><span lang="zh">我也在寻找世界模型、多模态智能体和机器人感知方向的科研实习与研究助理机会。欢迎来信。</span><span lang="en">I’m also looking for research internships and assistantships in world models, multimodal agents, and robot perception. I’d be glad to hear from you.</span></p><div class="social">
+        <a href="mailto:ljh20050406@163.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>ljh20050406@163.com</a>
         <a href="https://github.com/lijiheng972-hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.94.1-.74.4-1.24.72-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18a10.93 10.93 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.68 5.37-5.23 5.65.41.36.78 1.05.78 2.12v3.16c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg>GitHub</a>
         <a href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>CV</a>
-      </div>
-    </div>
-    <a class="turn" href="#index" aria-label="Scroll to selected research"><svg viewBox="0 0 32 20" aria-hidden="true"><path d="m3 4 13 10L29 4"/></svg></a>
-  </section>
-  <div class="folio" id="index">
-    <section class="chapter">
-      <div class="chapter-head"><h2>Selected <em>research</em></h2><a href="research.html">All research</a></div>
-      <a class="feature" href="research.html#wanderbench">
-        <div class="margin"><strong>CVPR 2027 · Under review</strong>Co-first author</div>
-        <div><h3>WanderBench</h3><p>Can a world model explore a scene from a new viewpoint while staying faithful to what happened in the original video?</p></div>
-      </a>
-      <a class="feature" href="research.html#gui-agents">
-        <div class="margin">Independent research<br>July 2026 – present</div>
-        <div><h3>Multimodal skills for GUI agents</h3><p>When a desktop agent gets better at a task, how much of the improvement comes from the skill itself, and how much from the prompt around it?</p></div>
-      </a>
-    </section>
-    <section class="chapter">
-      <div class="chapter-head"><h2>Behind the <em>camera</em></h2><a href="photos.html">All photographs</a></div>
-      <div class="plates">
-        <a href="photos.html#p07"><img loading="lazy" src="assets/photos/p07.jpg" width="1440" height="810" alt="Portrait in red against the blue mountains"></a>
-        <a href="photos.html#p14"><img loading="lazy" src="assets/photos/p14.jpg" width="1067" height="1600" alt="A portrait in soft window light"></a>
-      </div>
-    </section>
-    <section class="chapter contact" id="contact">
-      <img loading="lazy" src="assets/me-home.jpg" width="640" height="800" alt="Jiheng Li in front of a brick wall">
-      <div><h2>Get in <em>touch</em></h2><p>I’m looking for research internships and research assistant positions in world models, multimodal agents, and robot perception.</p>
-      <a href="mailto:ljh20050406@163.com">ljh20050406@163.com</a></div>
-    </section>
-  </div>
-</main>
-<footer><span>© 2026 Jiheng Li</span><a href="https://github.com/lijiheng972-hub">GitHub</a><a href="cv.pdf">CV</a><a href="#top">Back to top</a></footer>
+      </div></div>
+</dialog>
+<dialog id="viewer" aria-label="作品 / Artwork">
+ <button class="close" aria-label="关闭 / Close" autofocus>×</button>
+ <img id="full" alt="">
+
+</dialog>
 </body>
 </html>

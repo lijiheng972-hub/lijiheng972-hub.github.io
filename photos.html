@@ -1,46 +1,61 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="zh">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Photos · Jiheng Li</title>
-<link rel="stylesheet" href="assets/style.css?v=6">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>风有了形状 · The Shape of Wind — 李继亨 Jiheng Li · Photography</title>
+<meta name="description" content="李继亨个人展览《再看一眼》 · A Second Look, an exhibition of photographs and research by Jiheng Li at HUST, Wuhan. Photography.">
+<link rel="preload" as="image" href="assets/room.webp">
+<link rel="preload" as="font" href="assets/fonts/brush.woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css?v=7">
 <link rel="icon" href="assets/seal.svg">
+<script>try{if(localStorage.getItem('gallery-language')==='en')document.documentElement.lang='en'}catch{}</script>
+<script src="assets/gallery.js" defer></script>
+<script src="assets/ink.js?v=7" defer></script>
+<script src="assets/photos.js?v=7" defer></script>
 </head>
-<body id="top">
+<body class="photos">
 <header class="mast">
-  <a class="signature" href="index.html" aria-label="Jiheng Li, home">J. Li</a>
-  <nav aria-label="Main">
-    <a href="index.html">Home</a>
-    <a href="research.html">Research</a>
-    <a href="photos.html" aria-current="page">Photography</a>
-    <a href="about.html">About</a>
-    <a href="index.html#contact">Contact</a>
-  </nav>
+ <a class="signature" href="index.html" aria-label="李继亨 Jiheng Li">Jiheng Li</a>
+ <nav aria-label="展厅 / Rooms"><a href="index.html"><span lang="zh">序厅</span><span lang="en">Entrance</span></a><a href="photos.html" aria-current="page"><span lang="zh">摄影</span><span lang="en">Photography</span></a><a href="research.html"><span lang="zh">研究</span><span lang="en">Research</span></a><a href="about.html"><span lang="zh">自述</span><span lang="en">About</span></a><a href="#contact"><span lang="zh">联系</span><span lang="en">Contact</span></a></nav>
+ <button class="language" aria-label="切换语言 / Change language"><span>中</span><i></i><span>EN</span></button>
 </header>
-<main class="folio photos">
-  <div class="head-row">
-    <div class="page-head">
-      <h1>Off the <em>clock</em></h1>
-      <p>Portraits I’ve made in the mountains, on city streets, and in rooms lit by a single window.</p>
-    </div>
-    <figure>
-      <img src="assets/life-shooting.jpg" alt="Jiheng with his camera by the water" width="1320" height="735">
-      <figcaption>Usually I’m on this side of the camera.</figcaption>
-    </figure>
+<main>
+ <section class="label" aria-labelledby="title">
+  <div class="by"><span lang="zh">摄影展厅</span><span lang="en">Portraits</span></div>
+  <h1 id="title"><span class="brush"><span>风有了形状</span></span><em>The Shape of Wind</em></h1>
+  <div class="invitation">
+   <p id="first"><span lang="zh">风是拍不到的。可有人在山前抬起手，一截衣袖就替风留了影。</span><span lang="en">The wind slips past the camera. Then someone lifts an arm against the mountains, and a sleeve gives the wind a shape.</span></p>
+
   </div>
-  <div class="wall" id="wall"></div>
+  <button class="walk" data-panel="collection"><span lang="zh">浏览全部 50 幅</span><span lang="en">Browse all 50 photographs</span></button>
+ </section>
+ <figure class="exhibit">
+  <button class="frame" aria-label="放大作品 / View full size"><img id="art" fetchpriority="high" src="assets/photos/p04.jpg" alt="A woman in red lifting her arm against a mountain sky"></button>
+  <figcaption><div id="caption" aria-live="polite"><span lang="zh">山前的风</span><span lang="en">A Sleeve in the Wind</span><i></i><span lang="zh">李继亨 摄</span><span lang="en">Photograph by Jiheng Li</span></div><div class="browse"><button data-step="-1" aria-label="上一幅 / Previous photograph">‹</button><span id="position">01 / 50</span><button data-step="1" aria-label="下一幅 / Next photograph">›</button></div></figcaption>
+ </figure>
 </main>
-<dialog id="viewer" aria-label="Photo viewer">
-  <img id="full" alt="">
-  <div class="controls">
-    <button type="button" id="previous">Previous</button>
-    <span aria-live="polite" id="count"></span>
-    <button type="button" id="next">Next</button>
-  </div>
-  <button type="button" id="close" autofocus>Close ×</button>
+<div class="tour">
+ <a class="before" href="index.html" aria-label="上一厅 / Entrance"></a>
+ <span class="count">02</span><span class="progress" style="--at:50%"></span><span>04</span>
+ <a class="after" href="research.html" aria-label="下一厅 / Research"></a>
+</div>
+<dialog id="collection" aria-labelledby="collection-heading">
+ <div class="bar"><h2 id="collection-heading"><span lang="zh">摄影目录</span><span lang="en">Photographs</span></h2><button class="close" aria-label="关闭 / Close" autofocus>×</button></div>
+ <div class="paper"><div class="wall" id="wall"></div></div>
 </dialog>
-<script src="assets/photos.js"></script>
-<footer><span>© 2026 Jiheng Li</span><a href="https://github.com/lijiheng972-hub">GitHub</a><a href="cv.pdf">CV</a><a href="#top">Back to top</a></footer>
+<dialog id="contact" aria-labelledby="contact-heading">
+ <div class="bar"><h2 id="contact-heading"><span lang="zh">展览散场以后</span><span lang="en">After the exhibition</span></h2><button class="close" aria-label="关闭 / Close" autofocus>×</button></div>
+ <div class="paper"><p><span lang="zh">如果有一张照片让你多停了一会儿，我很想知道是哪一张。</span><span lang="en">If you lingered over a photograph, I’d love to know which one.</span></p><p><span lang="zh">我也在寻找世界模型、多模态智能体和机器人感知方向的科研实习与研究助理机会。欢迎来信。</span><span lang="en">I’m also looking for research internships and assistantships in world models, multimodal agents, and robot perception. I’d be glad to hear from you.</span></p><div class="social">
+        <a href="mailto:ljh20050406@163.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></svg>ljh20050406@163.com</a>
+        <a href="https://github.com/lijiheng972-hub"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M12 .8a11.45 11.45 0 0 0-3.62 22.3c.57.1.78-.25.78-.55v-2.14c-3.18.69-3.85-1.35-3.85-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.33.94.1-.74.4-1.24.72-1.53-2.54-.29-5.21-1.27-5.21-5.66 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.15 1.18a10.93 10.93 0 0 1 5.74 0c2.19-1.49 3.15-1.18 3.15-1.18.63 1.58.23 2.75.12 3.04.73.8 1.17 1.83 1.17 3.08 0 4.4-2.68 5.37-5.23 5.65.41.36.78 1.05.78 2.12v3.16c0 .3.2.66.79.55A11.45 11.45 0 0 0 12 .8Z"/></svg>GitHub</a>
+        <a href="cv.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M9 12h6m-6 4h6"/></svg>CV</a>
+      </div></div>
+</dialog>
+<dialog id="viewer" aria-label="作品 / Artwork">
+ <button class="close" aria-label="关闭 / Close" autofocus>×</button>
+ <img id="full" alt="">
+ <div class="browse"><button data-step="-1" aria-label="上一幅 / Previous photograph">‹</button><span id="large-position">01 / 50</span><button data-step="1" aria-label="下一幅 / Next photograph">›</button></div>
+</dialog>
 </body>
 </html>
